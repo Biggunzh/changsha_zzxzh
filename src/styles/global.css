@@ -1,0 +1,76 @@
+/* ===== 全局变量 · 韩系奶油温柔风 ===== */
+:root {
+  --cream: #faf6f0;
+  --cream-deep: #f3ece1;
+  --paper: #fffdf9;
+  --ink: #3d3534;
+  --ink-soft: #6b6058;
+  --ink-faint: #9c8f85;
+  --rose: #c98b8b;
+  --rose-deep: #b06a6a;
+  --blush: #e9c9c4;
+  --gold: #c9a86a;
+  --line: #e8ddcf;
+  --shadow: 0 10px 40px -12px rgba(120, 90, 70, 0.18);
+  --shadow-soft: 0 4px 18px -8px rgba(120, 90, 70, 0.15);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --maxw: 1180px;
+  --serif: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong", serif;
+  --sans: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic",
+          "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+::selection { background: var(--blush); color: var(--ink); }
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--blush); }
+
+/* ===== 通用工具 ===== */
+.serif { font-family: var(--serif); }
+.center { text-align: center; }
+
+.fade-enter-active, .fade-leave-active { transition: opacity .5s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+/* 渐入 */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes floaty {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-8px); }
+}
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  25%     { transform: scale(1.15); }
+  40%     { transform: scale(0.95); }
+  60%     { transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
